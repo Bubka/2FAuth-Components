@@ -44,6 +44,11 @@
             type: Boolean,
             default: false
         },
+        // When true, all the rules are mandatory and displayed as such (no mandatory/recommended distinction)
+        enforceRules: {
+            type: Boolean,
+            default: false
+        },
         idSuffix: {
             type: String,
             default: ''
@@ -122,7 +127,18 @@
         <p class="help is-warning" v-if="hasCapsLockOn">{{ $t('message.caps_lock_is_on') }}</p>
         <FormFieldError v-if="errorMessage != undefined" :error="errorMessage" :field="fieldName" />
         <p class="help" v-if="help">{{ $t(help) }}</p>
-        <div v-if="showRules" :id="legendId" class="columns is-mobile is-size-7 mt-0">
+        <div v-if="showRules && enforceRules" :id="legendId" class="columns is-mobile is-size-7 mt-0">
+            <div class="column is-half">
+                <span class="is-underscored" id="valPwdIsLongEnough" :class="{'is-dot' : IsLongEnough}"></span>{{ $t('message.is_long_enough') }}<br/>
+                <span class="is-underscored" id="valPwdHasLowerCase" :class="{'is-dot' : hasLowerCase}"></span>{{ $t('message.has_lower_case') }}<br/>
+                <span class="is-underscored" id="valPwdHasUpperCase" :class="{'is-dot' : hasUpperCase}"></span>{{ $t('message.has_upper_case') }}
+            </div>
+            <div class="column is-half">
+                <span class="is-underscored" id="valPwdHasNumber" :class="{'is-dot' : hasNumber}"></span>{{ $t('message.has_number') }}<br/>
+                <span class="is-underscored" id="valPwdHasSpecialChar" :class="{'is-dot' : hasSpecialChar}"></span>{{ $t('message.has_special_char') }}
+            </div>
+        </div>
+        <div v-else-if="showRules" :id="legendId" class="columns is-mobile is-size-7 mt-0">
             <div class="column is-one-third">
                 <span class="has-text-weight-semibold">{{ $t('message.mandatory_rules') }}</span><br />
                 <span class="is-underscored" id="valPwdIsLongEnough" :class="{'is-dot' : IsLongEnough}"></span>{{ $t('message.is_long_enough') }}<br/>

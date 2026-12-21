@@ -11,6 +11,7 @@
             help: 'This is the help text',
             isLocked: false,
             showRules: true,
+            enforceRules: false,
         }
     }
 </script>
@@ -27,6 +28,7 @@
                 :help="state.help"
                 :is-locked="state.isLocked"
                 :showRules="state.showRules"
+                :enforceRules="state.enforceRules"
             />
         </template>
     </Story>
