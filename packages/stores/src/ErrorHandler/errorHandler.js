@@ -42,8 +42,8 @@ export const useErrorHandler = defineStore('errorHandler', () => {
                 originalMessage.value = 'error.auth_proxy_failed.legend'
             }
             else if (error.response.status === 403) {
-                message.value = 'error.unauthorized',
-                originalMessage.value = 'error.unauthorized.legend'
+                message.value = message.value ??'error.unauthorized',
+                originalMessage.value = originalMessage.value ??'error.unauthorized.legend'
             }
         } else {
             message.value = error.message
